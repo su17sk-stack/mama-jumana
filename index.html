@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>ماماتي جمانه 💕</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: Arial;
+  cursor:pointer;
+  background: radial-gradient(circle at top,
+  #2c003e,
+  #1a0028,
+  #0f001a,
+  #000000);
+}
+
+/* نجوم */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  opacity:0.6;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+  0%{opacity:0.2;}
+  50%{opacity:1;}
+  100%{opacity:0.2;}
+}
+
+/* الهدية */
+#gift{
+  width:180px;
+  height:180px;
+  background:#8e2de2;
+  background:linear-gradient(45deg,#ff4d6d,#c9184a);
+  position:relative;
+  border-radius:15px;
+  box-shadow:0 0 40px rgba(255,0,120,0.6);
+  transition:0.5s;
+}
+
+#gift:before{
+  content:"";
+  position:absolute;
+  width:25px;
+  height:180px;
+  background:white;
+  left:77px;
+}
+
+#gift:after{
+  content:"";
+  position:absolute;
+  height:25px;
+  width:180px;
+  background:white;
+  top:77px;
+}
+
+/* النص */
+#container{
+  display:none;
+  width:85%;
+  max-width:900px;
+  text-align:center;
+  color:white;
+  font-size:24px;
+  line-height:1.9;
+  animation:fadeIn 1s;
+  text-shadow:0 0 15px rgba(255,255,255,0.4);
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.95);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* قلوب */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation: floatUp 6s linear infinite;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(-110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div id="gift" onclick="openGift(event)"></div>
+<div id="container"></div>
+
+<script>
+
+/* نجوم بالخلفية */
+for(let i=0;i<120;i++){
+  let star = document.createElement("div");
+  star.className="star";
+  star.style.top = Math.random()*100 + "vh";
+  star.style.left = Math.random()*100 + "vw";
+  star.style.animationDuration = (2 + Math.random()*3) + "s";
+  document.body.appendChild(star);
+}
+
+let texts = [
+
+"💕 ماماتي جمانه 💕<br><br>اليوم مو بس يوم ميلاد… اليوم انولدت فيه روحي الثانية.",
+
+"صرتي 16 سنة… بس بالنسبة لي انتي عمر كامل أعيشه بحبج، وضحكتج، ونبض قلبي.",
+
+"أحبج مو بس لأنج جميلة… أحبج لأنج انتي. بكل تفاصيلج الصغيرة اللي ما يشوفها غيري.",
+
+"أحب ضحكتج اللي ترد فيني الحياة، وأحب حتى سكوتج لما تحسين بشي وما تقولينه.",
+
+"ماماتي جمانه… انتي كامي، حبيبتي، زوجتي اللي أحلم أعيش معاها العمر كله، وبنتي الصغيرة اللي أخاف عليها من الدنيا.",
+
+"أبي أكون أمانج، حضنج، وسبب كل طمأنينة تدخل قلبج.",
+
+"إذا تضايقتي أنا ملجأج، وإذا تعبتي أنا كتفج، وإذا ضحكتي أنا أسعد إنسان بهالدنيا.",
+
+"أحبج بطريقة ما تنقاس بكلمة ولا توصف بجملة… أحبج لأنج صرتي جزء مني.",
+
+"لو يعطوني الدنيا كلها بدونج… ما أبيها. وجودج هو عالمي.",
+
+"كل سنة وانتي قلبي، وانتي حياتي، وانتي النعمة اللي أحمد ربي عليها كل يوم 💖<br><br><br>👑 ولدج وحبيبج وبابا يوسف 👑"
+];
+
+let index = 0;
+let opened = false;
+
+function openGift(e){
+  e.stopPropagation();
+  document.getElementById("gift").style.display="none";
+  document.getElementById("container").style.display="block";
+  opened = true;
+  showText();
+  startHearts();
+  explosion();
+}
+
+function showText(){
+  let container = document.getElementById("container");
+  container.style.opacity=0;
+  setTimeout(()=>{
+    container.innerHTML = texts[index];
+    container.style.opacity=1;
+  },400);
+}
+
+function nextText(){
+  if(opened && index < texts.length-1){
+    index++;
+    showText();
+  }
+}
+
+document.body.addEventListener("click", nextText);
+
+/* قلوب مستمرة */
+function startHearts(){
+  setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💗";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove()},6000);
+  },600);
+}
+
+/* انفجار بالبداية */
+function explosion(){
+  for(let i=0;i<40;i++){
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=50+"vw";
+    heart.style.fontSize="30px";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove()},2000);
+  }
+}
+</script>
+
+</body>
+</html>
